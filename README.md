@@ -1,5 +1,17 @@
 # Genre Atlas
 
+I built Genre Atlas to share the way I discover music. Pick a song you love and follow its production credits or samples to a track you might never have found by browsing the same genre.
+
+[Try Genre Atlas](https://rebrand.ly/unheard) · [Architecture](docs/architecture.md) · [Ranking experiments](docs/song-context-ranking.md)
+
+## How it works
+
+- **Start with one track.** Choose a specific recording. The app finds candidates through shared credits and samples, even if you have no listening history.
+- **Rank the connections.** I trained a CatBoost model in Python and exported its decision trees for the web app. When the model is available, the ranking combines the connection score (80%) with the model score (20%). In my evaluation, the model did not show a clear advantage over a simple genre-overlap baseline.
+- **Build a playlist.** A separate [playlist feature](docs/review-playlists.md) starts from up to five recent favorites and uses YouTube comment sentiment to help select up to ten tracks. The sentiment reflects commenters’ reactions, not the listener’s preferences.
+
+## 한국어 소개
+
 **좋아하는 한 곡에서, 다음 음악으로.** 아티스트·장르·앨범을 탐색하고 곡의 연결 관계를 따라 새로운 음악을 발견하는 개인 프로젝트입니다.
 
 [사이트 열기](https://rebrand.ly/unheard) · [발표자료 PDF](presentation/Genre_Atlas.pdf) · [구조와 요청·응답](docs/architecture.md)
